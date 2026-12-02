@@ -35,13 +35,13 @@ html, body {
 }
 
 body {
-  background: url('../images/cyber-bg.jpg') center center / cover fixed no-repeat;
+  background: url('../images/Neon Cybersecurity Lock Interface.png') center center / cover fixed no-repeat;
   min-height: 100vh;
 }
 
 /* For sub-pages the bg path differs */
 body.subpage {
-  background-image: url('../../images/cyber-bg.jpg');
+  background-image: url('../../images/Neon Cybersecurity Lock Interface.png');
 }
 
 /* Dark overlay so text is always readable */
