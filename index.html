@@ -68,6 +68,18 @@
 
     <!-- ── Hero ── -->
     <section class="home-hero">
+      <div class="home-hero-row">
+
+        <!-- Resume preview: click opens the PDF in a new tab (with the browser's download option) -->
+        <a class="resume-frame" href="kelly_cheng_cybersecurity_resume.pdf" target="_blank" rel="noopener"
+           aria-label="Open resume (PDF) in a new tab">
+          <iframe
+            src="kelly_cheng_cybersecurity_resume.pdf#toolbar=0&amp;navpanes=0&amp;scrollbar=0&amp;view=FitH"
+            title="Kelly Cheng resume preview"
+            tabindex="-1"></iframe>
+        </a>
+
+        <div class="home-hero-text">
       <h1 class="home-name">Kelly Cheng</h1>
       <p class="home-subtitle">Computer Science Student &nbsp;|&nbsp; Penetration Testing &amp; AI Security Enthusiast</p>
             <p>
@@ -82,6 +94,9 @@
               alongside AI-assisted workflows <strong>(Claude and GitHub Copilot)</strong> to streamline development while maintaining 
               strict manual review for security, accuracy, and code integrity.
             </p>
+        </div>
+
+      </div>
     </section>
 
     <!-- ── Latest Updates ── -->
@@ -174,5 +189,17 @@
   </div>
 
   <script src="nav.js"></script>
+  <script>
+    // Match the resume preview's height to the text block (top of the name to the bottom of the last paragraph)
+    (function () {
+      var row = document.querySelector('.home-hero-row');
+      var text = row && row.querySelector('.home-hero-text');
+      if (!text) return;
+      function sync() { row.style.setProperty('--resume-h', text.offsetHeight + 'px'); }
+      if ('ResizeObserver' in window) new ResizeObserver(sync).observe(text);
+      window.addEventListener('load', sync);
+      sync();
+    })();
+  </script>
 </body>
 </html>

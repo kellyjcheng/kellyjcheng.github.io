@@ -17,6 +17,7 @@
   --text:         #ffffff;
   --subtext:      #b0d8ef;
   --section-link: #5dcbf0;
+  --nav-h:        56px;
 }
 
 /* ---------- Reset & Base ---------- */
@@ -68,7 +69,7 @@ nav {
   display: flex;
   justify-content: flex-end;
   align-items: center;
-  height: 90px;
+  height: var(--nav-h);
 }
 
 nav ul {
@@ -151,7 +152,7 @@ nav.nav-open .nav-toggle span:nth-child(3) { transform: translateY(-7px) rotate(
   nav ul {
     display: none;
     position: absolute;
-    top: 90px;
+    top: var(--nav-h);
     left: 0;
     right: 0;
     flex-direction: column;
@@ -187,7 +188,7 @@ nav.nav-open .nav-toggle span:nth-child(3) { transform: translateY(-7px) rotate(
   position: relative;
   z-index: 1;
   min-height: 100vh;
-  padding-top: 90px; /* nav height */
+  padding-top: var(--nav-h); /* nav height */
 }
 
 /* ---------- Section headings (styled as underlined links like in design) ---------- */
@@ -370,6 +371,59 @@ nav.nav-open .nav-toggle span:nth-child(3) { transform: translateY(-7px) rotate(
   font-weight: 700;
 }
 
+/* Resume on the left, name + intro on the right */
+.home-hero-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 2rem;
+}
+
+.home-hero-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Resume preview: letter-size page whose height matches the text block
+   (top of the name to the bottom of the last paragraph). --resume-h is
+   set by a small script in index.html. */
+.resume-frame {
+  position: relative;
+  display: block;
+  flex: none;
+  height: var(--resume-h, 360px);
+  aspect-ratio: 8.5 / 11;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.45);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.resume-frame iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  pointer-events: none; /* clicks go to the link, which opens the PDF */
+}
+
+.resume-frame:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 32px rgba(78, 184, 224, 0.35);
+}
+
+@media (max-width: 860px) {
+  .home-hero-row {
+    flex-direction: column;
+  }
+  .home-hero-row .resume-frame {
+    order: 1; /* below the text on small screens */
+    height: auto;
+    width: min(100%, 340px);
+  }
+}
+
 .home-highlights {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -407,13 +461,6 @@ nav.nav-open .nav-toggle span:nth-child(3) { transform: translateY(-7px) rotate(
   font-size: clamp(3.2rem, 6.4vw, 5.6rem);
 }
 
-.labs-hero-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 2.5rem;
-  align-items: start;
-}
-
 .labs-intro {
   font-family: 'Rajdhani', sans-serif;
   font-size: 1rem;
@@ -422,35 +469,6 @@ nav.nav-open .nav-toggle span:nth-child(3) { transform: translateY(-7px) rotate(
   max-width: 100%;
   line-height: 1.65;
   margin-bottom: 1.25rem;
-}
-
-/* Resume preview: letter-size page scaled to fit the column */
-.resume-frame {
-  position: relative;
-  display: block;
-  width: 100%;
-  aspect-ratio: 8.5 / 11;
-  border-radius: 10px;
-  overflow: hidden;
-  background: #fff;
-  box-shadow: 0 4px 24px rgba(0,0,0,0.45);
-  transition: transform 0.2s, box-shadow 0.2s;
-}
-
-.resume-frame iframe {
-  width: 100%;
-  height: 100%;
-  border: 0;
-  pointer-events: none; /* clicks go to the link, which opens the PDF */
-}
-
-.resume-frame:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 8px 32px rgba(78, 184, 224, 0.35);
-}
-
-.resume-links {
-  margin-top: 0.75rem;
 }
 
 .labs-intro strong {
@@ -518,8 +536,7 @@ nav.nav-open .nav-toggle span:nth-child(3) { transform: translateY(-7px) rotate(
     padding-left: 1.5rem;
     padding-right: 1.5rem;
   }
-  .labs-columns,
-  .labs-hero-grid {
+  .labs-columns {
     grid-template-columns: 1fr;
   }
   .tech-group {
