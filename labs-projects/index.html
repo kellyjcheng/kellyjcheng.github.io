@@ -4,9 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Labs &amp; Projects | Kelly Cheng</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../style.css" />
   <style>
     body { background-image: url('../images/Neon Cybersecurity Lock Interface.png'); }
+    .labs-hero { border-bottom: 1px solid var(--dc-line-soft); padding-bottom: 2rem; }
+    .labs-hero .labs-intro:last-of-type { margin-bottom: 0; }
   </style>
 </head>
 <body>
@@ -29,6 +34,7 @@
 
     <!-- ── Hero ── -->
     <section class="labs-hero">
+      <span class="docs-eyebrow">Hands-on labs &middot; software projects &middot; source code</span>
       <h1 class="page-title">Labs &amp; Projects</h1>
       <p class="labs-intro">
         My labs focus on practical security implementations, including server hardening with <strong>Nginx</strong>,
@@ -42,88 +48,157 @@
         with AI-assisted tools such as <strong>Claude</strong> and <strong>GitHub Copilot</strong> to improve efficiency, while maintaining
         full control and manual validation of all logic and security considerations.
       </p>
+      <div class="docs-meta">
+        <span><b id="metaLabs">—</b> Labs</span>
+        <span><b id="metaProjects">—</b> Projects</span>
+        <span><b>2026</b> Current archive</span>
+      </div>
     </section>
 
-    <!-- ── Two-column layout ── -->
-    <section class="labs-columns">
+    <!-- ── TOC + Content ── -->
+    <div class="docs-wrap">
 
-      <!-- ── Cybersecurity Labs ── -->
-      <div>
-        <h2 class="section-heading">Cybersecurity Labs</h2>
-        <div class="cards-grid">
+      <aside class="toc" aria-label="Labs and projects contents">
+        <h2 class="toc-title">// Contents</h2>
+        <ul class="toc-list" id="tocList"></ul>
+      </aside>
 
-            <!-- Linux Server Hardening -->
-            <div class="card">
-              <img
-                class="card-img"
-                src="../images/linux-card.png"
-                alt="Linux Server Hardening"
-                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-              />
-              <div class="card-img-placeholder" style="display:none;">🐧</div>
-              <div class="card-body">
-                <div class="card-title">Linux Server Hardening</div>
-                <div class="card-desc">Secured an Nginx server on a Linux VM, configuring firewalls and hardening service configurations.</div>
-                <div class="card-links">
-                  <a class="pill" href="https://github.com/kellyjcheng/linux-security-lab" target="_blank" rel="noopener">Repository</a>
-                </div>
-              </div>
+      <main class="docs-content" id="docsContent"></main>
+
+    </div>
+
+  </div><!-- /.page -->
+
+  <script>
+    /*
+     * ENTRY FORMAT — add labs and projects inside the ENTRIES array below.
+     *
+     * {
+     *   id:      'unique-slug',         // used for TOC anchor links
+     *   type:    'lab',                 // 'lab' | 'project'
+     *   title:   'Entry Title',
+     *   period:  'Mon YYYY',            // e.g. 'Apr 2026'
+     *   status:  'complete',            // 'complete' | 'in-progress'
+     *   stack:   ['Tech1', 'Tech2'],    // displayed as chips
+     *   summary: "One paragraph description of the lab / project.",
+     *   links: [
+     *     {
+     *       tag:   'R.1',               // label shown in the card header
+     *       title: 'Repository',
+     *       label: 'GitHub',            // small text in the card's top-right corner
+     *       desc:  "Short description of what's in the repo.",
+     *       url:   'https://github.com/kellyjcheng/repo',
+     *     },
+     *   ],
+     * },
+     */
+    const ENTRIES = [
+      {
+        id:      'linux-server-hardening',
+        type:    'lab',
+        title:   'Linux Server Hardening & Network Analysis',
+        period:  'Apr 2026',
+        status:  'complete',
+        stack:   ['Ubuntu 24.04', 'Nginx', 'UFW', 'Nmap', 'Wireshark', 'Netcat', 'VirtualBox'],
+        summary: "A hands-on lab deploying, securing, and auditing a Linux web server, combining defensive configuration with offensive verification. I deployed Ubuntu 24.04 in VirtualBox and resolved an apt repository conflict that was blocking security updates, then mapped the attack surface with Nmap, lsof, and Netcat. From there I hardened an Nginx server behind a deny-by-default UFW firewall, hid the server version with server_tokens off, and used Wireshark to confirm the changes actually altered what left the host on the wire.",
+        links: [
+          {
+            tag:   'R.1',
+            title: 'Repository',
+            label: 'GitHub',
+            desc:  'Full lab writeup across four phases: environment deployment and troubleshooting, network reconnaissance, Nginx hardening with UFW and banner-grabbing mitigation, and Wireshark traffic analysis validating the controls.',
+            url:   'https://github.com/kellyjcheng/linux-security-lab',
+          },
+        ],
+      },
+      {
+        id:      'port-scanner',
+        type:    'project',
+        title:   'Port Scanner',
+        period:  'Apr 2026',
+        status:  'complete',
+        stack:   ['Python', 'TCP', 'Multithreading', 'Banner Grabbing', 'argparse', 'JSON'],
+        summary: "A modular network reconnaissance tool in Python that performs multithreaded TCP port scanning, service identification, and optional banner grabbing, modeled on the core functionality of tools like Nmap in a simplified, educational architecture. It supports fast, full, and stealth scan ranges, runs from the command line with argparse, and writes structured JSON results.",
+        links: [
+          {
+            tag:   'R.1',
+            title: 'Repository',
+            label: 'GitHub',
+            desc:  'Source code and documentation: the scanning core, threading utilities, banner grabbing, service mappings, input validation, and sample JSON scan output.',
+            url:   'https://github.com/kellyjcheng/port-scanner',
+          },
+        ],
+      },
+      // add entries here
+    ];
+
+    const typeLabel = { lab:'Lab', project:'Project' };
+
+    // TOC
+    document.getElementById('tocList').innerHTML = ENTRIES.map((e,i)=>`
+      <li><a href="#${e.id}" class="toc-link" data-target="${e.id}">
+        <span class="toc-num">0${i+1}</span><span>${e.title}</span>
+      </a></li>
+    `).join('');
+
+    // Content
+    document.getElementById('docsContent').innerHTML = ENTRIES.map((e,i)=>{
+      const statusCls  = e.status==='in-progress' ? 'doc-status in-progress' : 'doc-status';
+      const statusText = e.status==='in-progress' ? 'In progress' : 'Complete';
+      return `
+        <article class="doc-section" id="${e.id}">
+          <header>
+            <div class="doc-kicker">
+              <span style="font-family:'JetBrains Mono',monospace">// ${String(i+1).padStart(2,'0')}</span>
+              <span class="doc-badge ${e.type}">${typeLabel[e.type]}</span>
             </div>
-
-            <!--
-              ADD MORE LAB CARDS BELOW by copying the block above.
-            -->
-
-        </div>
-      </div>
-
-      <!-- ── CS Projects ── --> 
-      <div>
-        <h2 class="section-heading">CS Projects</h2>
-        <div class="cards-grid">
-
-            <!-- Port Scanner -->
-            <div class="card">
-              <img
-                class="card-img"
-                src="../images/Network-Port-scanning-Tools-Featured.webp"
-                alt="Port Scanner"
-                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-              />
-              <div class="card-img-placeholder" style="display:none;">🔍</div>
-              <div class="card-body">
-                <div class="card-title">Port Scanner</div>
-                <div class="card-desc">A Python-based TCP port scanner for probing hosts and identifying open ports and running services.</div>
-                <div class="card-links">
-                  <a class="pill" href="https://github.com/kellyjcheng/port-scanner" target="_blank" rel="noopener">Repository</a>
-                </div>
-              </div>
+            <h2 class="doc-title">${e.title}</h2>
+            <div class="doc-meta">
+              <span><b>Period</b>${e.period}</span>
+              <span class="${statusCls}"><span class="dot"></span>${statusText}</span>
+              <span><b>Repos</b>${e.links.length}</span>
             </div>
-
-            <!--
-              ADD MORE PROJECT CARDS BELOW.
-              Template for a project with links:
-
-              <div class="card">
-                <img class="card-img" src="../images/YOUR-IMAGE.png" alt="Project Name"
-                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-                <div class="card-img-placeholder" style="display:none;">💻</div>
-                <div class="card-body">
-                  <div class="card-title">Project Name</div>
-                  <div class="card-desc">Short project description here.</div>
-                  <div class="card-links">
-                    <a class="pill" href="https://github.com/kellyjcheng/repo" target="_blank" rel="noopener">Repo</a>
-                    <a class="pill" href="../documentation/index.html">Documentation</a>
-                  </div>
+            <p class="doc-summary">${e.summary}</p>
+            <div class="doc-chip-row">${e.stack.map(s=>`<span class="doc-chip">${s}</span>`).join('')}</div>
+          </header>
+          <div class="subtopics${e.links.length===1?' single':''}">
+            ${e.links.map(s=>`
+              <div class="sub-card" onclick="window.open('${s.url}','_blank','noopener')">
+                <div class="sub-head">
+                  <span class="sub-tag">${s.tag}</span>
+                  <span class="sub-pages">${s.label}</span>
                 </div>
+                <h3 class="sub-title">${s.title}</h3>
+                <p class="sub-desc">${s.desc}</p>
+                <a class="sub-cta" href="${s.url}" target="_blank" rel="noopener" onclick="event.stopPropagation()">
+                  <span style="display:inline-flex;align-items:center;gap:8px">
+                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 4L2 7l3 3M9 4l3 3-3 3"/></svg>
+                    View Repository
+                  </span>
+                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9l6-6M5 3h4v4"/></svg>
+                </a>
               </div>
-            -->
+            `).join('')}
+          </div>
+        </article>`;
+    }).join('');
 
-        </div>
-      </div>
+    // Meta counts
+    document.getElementById('metaLabs').textContent     = ENTRIES.filter(e=>e.type==='lab').length;
+    document.getElementById('metaProjects').textContent = ENTRIES.filter(e=>e.type==='project').length;
 
-    </section>
-  </div>
+    // Scroll-spy
+    const tocLinks = Array.from(document.querySelectorAll('.toc-link'));
+    const sections = ENTRIES.map(e=>document.getElementById(e.id));
+    function updateActive(){
+      const y = window.scrollY + 130;
+      let activeId = sections[0]?.id;
+      for (const s of sections){ if (s && s.offsetTop <= y) activeId = s.id; }
+      tocLinks.forEach(l=>l.classList.toggle('active', l.dataset.target===activeId));
+    }
+    window.addEventListener('scroll', updateActive, { passive:true });
+    updateActive();
+  </script>
 
   <script src="../nav.js"></script>
 </body>
