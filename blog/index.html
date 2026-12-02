@@ -679,12 +679,21 @@
      */
     const POSTS = [
       {
+        id: 2, date: '2026-11-30', readMin: 5,
+        category: 'Career',
+        title: "Joining UW Medicine — The First Line of Defense",
+        excerpt: "I've started as a Student Assistant in IT Services Security at UW Medicine. I will be triaging security reports, supporting users, running phishing simulations, and learning from the people who keep a health system secure.",
+        tags: ['UW Medicine', 'Security Operations', 'Phishing Awareness', 'Career'],
+        highlight: true, featured: true,
+        modalId: 'modal-uwm',
+      },
+      {
         id: 1, date: '2026-05-17', readMin: 15,
         category: 'Security',
         title: "TryHackMe AI Odyssey — My First CTF",
         excerpt: "Four rooms, five AI attack categories, one week of prep and four days of competition. Top 10% globally, Top 5% in the US — my first week on TryHackMe and my first CTF ever.",
         tags: ['CTF', 'XSS', 'AI Security', 'TryHackMe'],
-        highlight: true, featured: true,
+        highlight: true,
         modalId: 'modal-thm',
       },
     ];
@@ -1029,6 +1038,166 @@
 
     </div><!-- /.modal -->
   </div><!-- /.overlay#modal-thm -->
+
+
+  <!-- ── UW Medicine New Role Modal ── -->
+  <div class="overlay" id="modal-uwm" role="dialog" aria-modal="true" aria-labelledby="uwm-modal-title">
+    <div class="modal">
+
+      <header class="modal-header">
+        <div class="mo-header-id">
+          DOC.002 · CAREER UPDATE
+          <span class="mo-live"></span>
+        </div>
+        <div class="mo-header-title" id="uwm-modal-title">UW Medicine</div>
+        <button class="mo-close-btn" aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </header>
+
+      <div class="modal-body">
+
+        <!-- HERO -->
+        <section class="mo-hero">
+          <div class="mo-hero-tag">New Role &middot; Started November 30, 2026</div>
+          <h1 class="mo-title">Joining UW Medicine<em>The First Line of Defense</em></h1>
+          <div class="mo-hero-meta">
+            <span>Kelly Cheng</span>
+            <span class="dot">&middot;</span>
+            <span>November 2026</span>
+            <span class="dot">&middot;</span>
+            <span>Career Update</span>
+          </div>
+          <p class="mo-hero-lead">
+            On November 30th I started as a Student Assistant in IT Services Security, working with the Information Security team at UW Medicine.
+            It's my first role inside a real security organization, and it puts me exactly where security begins:
+            at the front of the queue, where reports, questions, and suspicious emails arrive first.
+          </p>
+        </section>
+
+        <!-- STATS -->
+        <div class="mo-stats">
+          <div class="mo-stat"><div class="mo-stat-val a">Day 1</div><div class="mo-stat-label">November 30, 2026</div></div>
+          <div class="mo-stat"><div class="mo-stat-val b">Tier 1</div><div class="mo-stat-label">Security support &mdash; email &amp; phone</div></div>
+          <div class="mo-stat"><div class="mo-stat-val c">Level 1</div><div class="mo-stat-label">Security reviews of new systems</div></div>
+          <div class="mo-stat"><div class="mo-stat-val d">Student Assistant</div><div class="mo-stat-label">IT Services Security &mdash; UW Medicine</div></div>
+        </div>
+
+        <hr class="mo-divider">
+
+        <!-- WHY THIS ROLE -->
+        <section>
+          <h2>Why This Role</h2>
+          <p>Everything I've done so far &mdash; labs, CTFs, hardening my own servers &mdash; has happened in environments I built or that someone built for practice. This is the first time I'll be working on security where the systems are real, the users are real, and the stakes are real.</p>
+          <p>In healthcare, those stakes are higher than almost anywhere else. Security isn't only about protecting data; it's about keeping the systems that clinicians and patients depend on available and trustworthy. Being part of the team responsible for that is something I don't take lightly.</p>
+          <div class="mo-callout blue">
+            <div class="mo-callout-label">The short version</div>
+            <p>I'm joining the Information Security team in a front-line role: triaging what comes in, helping the people who reach out, and supporting the reviews, simulations, and awareness work that keep the organization a step ahead.</p>
+          </div>
+        </section>
+
+        <hr class="mo-divider">
+
+        <!-- WHAT I'LL BE DOING -->
+        <section>
+          <h2>What I'll Be Doing</h2>
+          <div class="mo-tags">
+            <span class="mo-tag">Triage</span>
+            <span class="mo-tag">Tier 1 Support</span>
+            <span class="mo-tag">Security Reviews</span>
+            <span class="mo-tag">Phishing Simulation</span>
+            <span class="mo-tag">Security Awareness</span>
+          </div>
+          <div class="mo-chain">
+            <div class="mo-chain-title">Core responsibilities</div>
+            <div class="mo-chain-step">
+              <div class="mo-chain-num">1</div>
+              <div class="mo-chain-content">
+                <div class="mo-chain-action">Triage security reports and tickets</div>
+                <div class="mo-chain-detail">Working through the Information Security team's email and ticket queues, sorting incoming reports, and routing each issue to the right full-time staff member.</div>
+              </div>
+            </div>
+            <div class="mo-chain-step">
+              <div class="mo-chain-num">2</div>
+              <div class="mo-chain-content">
+                <div class="mo-chain-action">Tier 1 support</div>
+                <div class="mo-chain-detail">Providing customer service and security-related technical support over email and phone &mdash; often the first conversation someone has with the security team.</div>
+              </div>
+            </div>
+            <div class="mo-chain-step">
+              <div class="mo-chain-num">3</div>
+              <div class="mo-chain-content">
+                <div class="mo-chain-action">Level 1 security reviews</div>
+                <div class="mo-chain-detail">Researching and reporting on systems being considered for acquisition or a major upgrade, so security questions get asked before a system is in place, not after.</div>
+              </div>
+            </div>
+            <div class="mo-chain-step">
+              <div class="mo-chain-num">4</div>
+              <div class="mo-chain-content">
+                <div class="mo-chain-action">Phishing simulation campaigns</div>
+                <div class="mo-chain-detail">Helping send mock phishing emails that test and educate employees, turning one of the most common attack vectors into a training opportunity.</div>
+              </div>
+            </div>
+            <div class="mo-chain-step">
+              <div class="mo-chain-num">5</div>
+              <div class="mo-chain-content">
+                <div class="mo-chain-action">Security awareness</div>
+                <div class="mo-chain-detail">Researching and developing materials for Cybersecurity Awareness Month and other awareness efforts.</div>
+              </div>
+            </div>
+            <div class="mo-chain-step">
+              <div class="mo-chain-num">6</div>
+              <div class="mo-chain-content">
+                <div class="mo-chain-action">Security equipment updates</div>
+                <div class="mo-chain-detail">Applying regular updates to security equipment &mdash; unglamorous, and one of the most important habits in the field.</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <hr class="mo-divider">
+
+        <!-- FIRST LINE OF DEFENSE -->
+        <section>
+          <h2>The First Line of Defense</h2>
+          <p>When people picture security work, they usually picture the dramatic part &mdash; the incident, the breach, the late-night response. But most of security happens long before anything is dramatic. It happens when someone reports a strange email instead of clicking it, when a ticket gets routed to the right person quickly, and when a new system gets reviewed before it's ever connected.</p>
+          <p>That's the layer this role sits in. Triage determines how fast a real problem reaches the people who can fix it. Tier 1 support is often someone's first impression of the security team &mdash; and whether they'll reach out again next time something looks wrong. Phishing simulations and awareness campaigns make every employee a little better at spotting an attack, which matters because people are the first line of defense long before any tool is.</p>
+          <div class="mo-callout warn">
+            <div class="mo-callout-label">Why the front line matters</div>
+            <p>A security program is only as good as what it notices. Every report that gets triaged well, every user who feels comfortable asking a question, and every employee who recognizes a phish is the program working the way it should.</p>
+          </div>
+          <div class="mo-lesson">
+            <div class="mo-lesson-header">What I'm taking in</div>
+            <p>My CTF taught me that the simple explanation is usually the right one. The front line adds something CTFs can't: people. Real security means being clear, patient, and helpful with whoever is on the other end of the ticket or the phone &mdash; because their trust is what keeps the reports coming in.</p>
+          </div>
+        </section>
+
+        <hr class="mo-divider">
+
+        <!-- LEARNING FROM EVERYONE -->
+        <section>
+          <h2>Learning From Everyone</h2>
+          <p>The part I'm most excited about is the people. Routing issues to full-time staff means I'll get to see how experienced security professionals approach problems in a real environment &mdash; how they investigate, how they prioritize, and how they communicate with the people they're protecting.</p>
+          <p>I'm coming in with a lot of hands-on practice and a lot still to learn, and I plan to ask plenty of questions. Every ticket is a chance to see how a real organization handles security, and every person on the team has experience I can learn from.</p>
+          <div class="mo-callout danger">
+            <div class="mo-callout-label">Grateful</div>
+            <p>Thank you to everyone at UW Medicine who has already made me feel welcome. I'm excited to learn from all of you and to contribute where I can.</p>
+          </div>
+        </section>
+
+        <hr class="mo-divider">
+
+      </div><!-- /.modal-body -->
+
+      <footer class="modal-footer">
+        <span class="mo-footer-text">Kelly Cheng &mdash; 2026</span>
+      </footer>
+
+    </div><!-- /.modal -->
+  </div><!-- /.overlay#modal-uwm -->
 
   <script>
     function openModal(id) {

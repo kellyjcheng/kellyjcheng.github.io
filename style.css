@@ -371,7 +371,7 @@ nav.nav-open .nav-toggle span:nth-child(3) { transform: translateY(-7px) rotate(
   font-weight: 700;
 }
 
-/* Resume on the left, name + intro on the right */
+/* Name + intro on the left, resume on the right */
 .home-hero-row {
   display: flex;
   align-items: flex-start;
