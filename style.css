@@ -402,14 +402,55 @@ nav.nav-open .nav-toggle span:nth-child(3) { transform: translateY(-7px) rotate(
   margin-bottom: 1rem;
 }
 
+/* Labs title at 80% of the shared .page-title size */
+.labs-hero .page-title {
+  font-size: clamp(3.2rem, 6.4vw, 5.6rem);
+}
+
+.labs-hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5rem;
+  align-items: start;
+}
+
 .labs-intro {
   font-family: 'Rajdhani', sans-serif;
-  font-size: clamp(0.85rem, 1.75vw, 1.75rem);
+  font-size: 1rem;
   font-weight: 500;
   color: var(--subtext);
   max-width: 100%;
   line-height: 1.65;
-  margin-bottom: 2rem;
+  margin-bottom: 1.25rem;
+}
+
+/* Resume preview: letter-size page scaled to fit the column */
+.resume-frame {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 8.5 / 11;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.45);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.resume-frame iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  pointer-events: none; /* clicks go to the link, which opens the PDF */
+}
+
+.resume-frame:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 32px rgba(78, 184, 224, 0.35);
+}
+
+.resume-links {
+  margin-top: 0.75rem;
 }
 
 .labs-intro strong {
@@ -477,7 +518,8 @@ nav.nav-open .nav-toggle span:nth-child(3) { transform: translateY(-7px) rotate(
     padding-left: 1.5rem;
     padding-right: 1.5rem;
   }
-  .labs-columns {
+  .labs-columns,
+  .labs-hero-grid {
     grid-template-columns: 1fr;
   }
   .tech-group {
