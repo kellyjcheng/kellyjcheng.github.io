@@ -3,7 +3,6 @@
    Shared across all pages
    ============================================= */
 
-@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
 
 /* ---------- CSS Variables ---------- */
 :root {
@@ -50,7 +49,7 @@ body::before {
   height: 100lvh; /* covers the area behind Safari's collapsing toolbars */
   background:
     linear-gradient(rgba(1, 8, 22, 0.55), rgba(1, 8, 22, 0.55)),
-    url('images/Neon Cybersecurity Lock Interface.png') center center / cover no-repeat;
+    url('images/bg-neon-lock.jpg') center center / cover no-repeat;
   pointer-events: none;
   z-index: 0;
 }
