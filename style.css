@@ -35,21 +35,22 @@ html, body {
 }
 
 body {
-  background: url('../images/Neon Cybersecurity Lock Interface.png') center center / cover fixed no-repeat;
+  background-color: #010816;
   min-height: 100vh;
 }
 
-/* For sub-pages the bg path differs */
-body.subpage {
-  background-image: url('../../images/Neon Cybersecurity Lock Interface.png');
-}
-
-/* Dark overlay so text is always readable */
+/* Background image + dark overlay on a fixed, viewport-sized layer.
+   (background-attachment: fixed is ignored by iOS Safari, which made the
+   image stop after the first screen on mobile.) The path is relative to
+   this stylesheet, so it works for every page. */
 body::before {
   content: '';
   position: fixed;
   inset: 0;
-  background: rgba(1, 8, 22, 0.55);
+  height: 100lvh; /* covers the area behind Safari's collapsing toolbars */
+  background:
+    linear-gradient(rgba(1, 8, 22, 0.55), rgba(1, 8, 22, 0.55)),
+    url('images/Neon Cybersecurity Lock Interface.png') center center / cover no-repeat;
   pointer-events: none;
   z-index: 0;
 }
